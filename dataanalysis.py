@@ -28,7 +28,7 @@ def show_some_rows(title, data):
 
     print(f"\nTotal rows: {len(data)}")
 
-#show_some_rows("Student performance data:", students_performance_data)
+#show_some_rows(f"Student performance data: {type(students_performance_data[0])}", students_performance_data)
 
 '''Removes headers(first index in lst)'''
 def remove_headers(lst):
@@ -36,7 +36,6 @@ def remove_headers(lst):
 
 students_performance_data_without_headers = remove_headers(students_performance_data)
 
-#print(students_performance_data_without_headers)
 #show_some_rows("Student performance data without headers:", students_performance_data_without_headers)
 
 
@@ -56,6 +55,7 @@ parental_level_of_education_data = get_column(students_performance_data_without_
 test_preparation_course_data = get_column(students_performance_data_without_headers, 4)
 #show_some_rows(f'Test preparation: ', test_preparation_course_data)
 math_score_data = get_column(students_performance_data_without_headers, 5)
+#show_some_rows(f'Math score data(strings): {type(math_score_data[0])}', math_score_data)
 reading_score_data = get_column(students_performance_data_without_headers, 6)
 writing_score_data = get_column(students_performance_data_without_headers, 7)
 
@@ -100,7 +100,7 @@ def convert_to_integer(lst):
 math_score_data_ints = convert_to_integer(math_score_data)
 reading_score_data_ints = convert_to_integer(reading_score_data)
 writing_score_data_ints = convert_to_integer(writing_score_data)
-#show_some_rows("Math scores converted to integers:", math_score_data)
+#show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
 
 '''Calculates average score'''
 def average_score(lst):
@@ -115,7 +115,7 @@ def average_score(lst):
 average_math_score = average_score(math_score_data_ints)
 average_reading_score = average_score(reading_score_data_ints)
 average_writing_score = average_score(writing_score_data_ints)
-#print(f'Math: {average_math_score}, Reading: {average_reading_score}, Writing: {average_writing_score}')
+#print(f'===Mean===\nMath: {average_math_score}\nReading: {average_reading_score}\nWriting: {average_writing_score}')
 
 
 '''Pair lists to use data points for plotting or other calculations by specific categories'''
@@ -234,10 +234,7 @@ math_score_median = find_median(math_score_data_ints)
 reading_score_median = find_median(reading_score_data_ints)
 writing_score_median = find_median(writing_score_data_ints)
 
-# print(f"""======= Find Median =======
-#         Math: {math_score_median}
-#         Reading: {reading_score_median}
-#         Writing: {writing_score_median}""")
+print(f"===Median===\nMath:{math_score_median}\nReading: {reading_score_median}\nWriting: {writing_score_median}")
 
 
 '''Calculates standard deviation'''
