@@ -234,7 +234,7 @@ math_score_median = find_median(math_score_data_ints)
 reading_score_median = find_median(reading_score_data_ints)
 writing_score_median = find_median(writing_score_data_ints)
 
-print(f"===Median===\nMath:{math_score_median}\nReading: {reading_score_median}\nWriting: {writing_score_median}")
+#print(f"===Median===\nMath:{math_score_median}\nReading: {reading_score_median}\nWriting: {writing_score_median}")
 
 
 '''Calculates standard deviation'''
@@ -269,10 +269,7 @@ math_score_std_deviation = standard_deviation(math_score_data_ints, average_math
 reading_score_std_deviation = standard_deviation(reading_score_data_ints, average_reading_score)
 writing_score_std_deviation = standard_deviation(writing_score_data_ints, average_writing_score)
 
-# print(f"""======= Standard Deviation =======
-#         Math: {math_score_std_deviation}
-#         Reading: {reading_score_std_deviation}
-#         Writing: {writing_score_std_deviation}""")
+#print(f"=== Standard Deviation ===\nMath: {math_score_std_deviation}\nReading: {reading_score_std_deviation}\nWriting: {writing_score_std_deviation}")
 
 
 def muliply_lst_items(lst1, lst2):
