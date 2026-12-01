@@ -515,44 +515,35 @@ bar_positions3 = bar_positions2 + bar_width
 #Create the bars
 plt.bar(bar_positions1, test_preparation_average_math_score,
         width=bar_width, label='Math', color='#9966CC')
-
 plt.bar(bar_positions2, test_preparation_average_reading_score,
         width=bar_width, label='Reading', color='#8F00FF')
-
 plt.bar(bar_positions3, test_preparation_average_writing_score,
         width=bar_width, label='Writing', color='#4B0082')
 
 #Add labels to the axes
 plt.xlabel("Test Preparation")
 plt.ylabel("Average Score")
-
 #Add the chart title
 plt.title("Average Exam Performance by Test Preparation")
-
 #Position the category labels
 plt.xticks(bar_positions1 + bar_width, test_preparation_categories,
            rotation=20, ha='right')
 
 #Display the legend
 plt.legend()
-
 #Adjust the layout
 plt.tight_layout()
-
 #Show the plot
 plt.show()
-"""
+
 
 '''Create scatter plot'''
-#slope, intercept, r, p, std_err = stats.linregress(math_score_data_ints, reading_score_data_ints)
-#mymodel = list(map(lambda x: linear_regression(x,slope, intercept), math_score_data_ints))
-
 plt.scatter(math_score_data_ints, reading_score_data_ints)
 plt.plot(math_score_data_ints, predicted_reading_scores)
 plt.xlabel("Math scores")
 plt.ylabel("Reading scores")
 plt.title("Linear Regression: Math vs Reading Scores")
 plt.show() 
-
+"""
 
 """Data set link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams/data"""
