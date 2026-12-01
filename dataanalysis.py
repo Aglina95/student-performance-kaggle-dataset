@@ -54,9 +54,11 @@ gender_data = get_column(students_performance_data_without_headers, 0)
 race_ethnicity_data = get_column(students_performance_data_without_headers, 1)
 parental_level_of_education_data = get_column(students_performance_data_without_headers, 2)
 test_preparation_course_data = get_column(students_performance_data_without_headers, 4)
+#show_some_rows(f'Test preparation: ', test_preparation_course_data)
 math_score_data = get_column(students_performance_data_without_headers, 5)
 reading_score_data = get_column(students_performance_data_without_headers, 6)
 writing_score_data = get_column(students_performance_data_without_headers, 7)
+
 
 
 '''Counts how many times a value appears'''
@@ -71,7 +73,7 @@ def count_data_points(lst, category_data_point):
 #Count occurrences of each gender in the dataset
 total_female = count_data_points(gender_data, "female")
 total_male = count_data_points(gender_data, "male")
-#print(f'Total female:{total_female} Total male: {total_male}')
+#print(f'''Total female:{total_female}\nTotal male: {total_male}''')
 
 
 '''Calculates percentage'''
