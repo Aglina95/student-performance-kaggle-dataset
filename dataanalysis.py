@@ -26,7 +26,7 @@ def show_some_rows(title, data):
     for row in data[:6]:
         print(row)
 
-    print(f"\nTotal rows: {len(students_performance_data)}")
+    print(f"\nTotal rows: {len(data)}")
 
 #show_some_rows("Student performance data:", students_performance_data)
 
