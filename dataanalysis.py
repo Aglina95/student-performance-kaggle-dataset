@@ -19,7 +19,7 @@ students_performance_data = open_csv('StudentsPerformance.csv')
 
 
 def show_some_rows(title, data):
-    print("\n" + "=" * 60)
+    print("=" * 60)
     print(title)
     print("=" * 60)
 
