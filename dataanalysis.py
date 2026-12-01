@@ -85,7 +85,7 @@ def calc_percentage(total_data_points, total_count_of_category_data_points):
 
 female_percentage = calc_percentage(gender_data, total_female)
 male_percentage = calc_percentage(gender_data, total_male)
-#print(f'Female %: {female_percentage} Male %: {male_percentage}')
+#print(f'Female %: {female_percentage}\nMale %: {male_percentage}')
 
 
 ''' Converts to integer'''
