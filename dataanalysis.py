@@ -115,7 +115,7 @@ def average_score(lst):
 average_math_score = average_score(math_score_data_ints)
 average_reading_score = average_score(reading_score_data_ints)
 average_writing_score = average_score(writing_score_data_ints)
-#print(f'===Mean===\nMath: {average_math_score}\nReading: {average_reading_score}\nWriting: {average_writing_score}')
+#print(f'=== Mean ===\nMath: {average_math_score}\nReading: {average_reading_score}\nWriting: {average_writing_score}')
 
 
 '''Pair lists to use data points for plotting or other calculations by specific categories'''
@@ -234,7 +234,7 @@ math_score_median = find_median(math_score_data_ints)
 reading_score_median = find_median(reading_score_data_ints)
 writing_score_median = find_median(writing_score_data_ints)
 
-#print(f"===Median===\nMath:{math_score_median}\nReading: {reading_score_median}\nWriting: {writing_score_median}")
+#print(f"=== Median ===\nMath:{math_score_median}\nReading: {reading_score_median}\nWriting: {writing_score_median}")
 
 
 '''Calculates standard deviation'''
@@ -328,8 +328,7 @@ def find_slope_and_intercept(lst1, lst2, mean_x, mean_y):
     
 slope, intercept = find_slope_and_intercept(math_score_data_ints, reading_score_data_ints, average_math_score, average_reading_score)
 
-#print(f"Slope: {round(slope, 3)}")
-#print(f"Intercept: {round(intercept, 3)}")
+#print(f"Slope: {round(slope, 3)}\nIntercept: {round(intercept, 3)}")
 
 '''Linear regression'''
 def linear_regression(x, slope, intercept):
@@ -348,7 +347,6 @@ for score in predicted_reading_scores:
     print(round(score, 2))'''
 
 """
-
 '''Make descriptives table using matplotlib'''
 list_of_descriptives = [[average_math_score,
                         average_reading_score,
@@ -555,9 +553,7 @@ plt.plot(math_score_data_ints, mymodel)
 plt.xlabel("Math scores")
 plt.ylabel("Reading scores")
 plt.title("Linear Regression: Math vs Reading Scores")
-plt.show() 
-
-"""
+plt.show() """
 
 
 """Data set link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams/data"""
