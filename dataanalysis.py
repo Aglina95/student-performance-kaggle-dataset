@@ -15,7 +15,20 @@ def open_csv(csvfile):
     return csvData 
 
 students_performance_data = open_csv('StudentsPerformance.csv')
+#print(students_performance_data)
 
+
+def show_some_rows(title, data):
+    print("\n" + "=" * 60)
+    print(title)
+    print("=" * 60)
+
+    for row in data[:6]:
+        print(row)
+
+    print(f"\nTotal rows: {len(students_performance_data)}")
+
+#show_some_rows("Student performance data:", students_performance_data)
 
 '''Removes headers(first index in lst)'''
 def remove_headers(lst):
@@ -24,6 +37,7 @@ def remove_headers(lst):
 students_performance_data_without_headers = remove_headers(students_performance_data)
 
 #print(students_performance_data_without_headers)
+#show_some_rows("Student performance data without headers:", students_performance_data_without_headers)
 
 
 '''Extracts all values from a selected column in a list of rows'''
@@ -36,7 +50,7 @@ def get_column(lst, row_index):
 
 '''Extract data from individual columns'''
 gender_data = get_column(students_performance_data_without_headers, 0)
-#print(gender_data)
+#show_some_rows("Gender:", gender_data)
 race_ethnicity_data = get_column(students_performance_data_without_headers, 1)
 parental_level_of_education_data = get_column(students_performance_data_without_headers, 2)
 test_preparation_course_data = get_column(students_performance_data_without_headers, 4)
@@ -84,7 +98,7 @@ def convert_to_integer(lst):
 math_score_data_ints = convert_to_integer(math_score_data)
 reading_score_data_ints = convert_to_integer(reading_score_data)
 writing_score_data_ints = convert_to_integer(writing_score_data)
-
+#show_some_rows("Math scores converted to integers:", math_score_data)
 
 '''Calculates average score'''
 def average_score(lst):
@@ -113,15 +127,17 @@ def pair_data(lst_1, lst_2):
 math_score_and_gender = pair_data(gender_data, math_score_data_ints)
 reading_score_and_gender = pair_data(gender_data, reading_score_data_ints)
 writing_score_and_gender = pair_data(gender_data, writing_score_data_ints)
-#print(writing_score_and_gender)
+#show_some_rows("Math scores paired with gender:", math_score_and_gender)
 
 math_score_and_parental_education = pair_data(parental_level_of_education_data, math_score_data_ints)
 reading_score_and_parental_education = pair_data(parental_level_of_education_data, reading_score_data_ints)
 writing_score_and_parental_education = pair_data(parental_level_of_education_data, writing_score_data_ints)
+#show_some_rows("Math scores paired with parental_level_of_education:", math_score_and_parental_education)
 
 math_score_and_test_preparation = pair_data(test_preparation_course_data, math_score_data_ints)
 reading_score_and_test_preparation = pair_data(test_preparation_course_data, reading_score_data_ints)
 writing_score_and_test_preparation = pair_data(test_preparation_course_data, writing_score_data_ints)
+#show_some_rows("Math scores paired with test preparation:", math_score_and_test_preparation)
 
 
 '''Finds average of specific data point by specific label/category in column'''
@@ -142,6 +158,15 @@ parental_education_some_high_school_average_math_score = find_average_score_by_s
 parental_education_associatesdegree_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_parental_education, "associate's degree")
 parental_education_bachelors_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_parental_education, "bachelor's degree")
 parental_education_masters_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_parental_education, "master's degree")
+
+# print(f"""Math score means by parental education: 
+#           Some collge: {parental_education_some_college_average_math_score}
+#           High school: {parental_education_high_school_average_math_score}
+#           Some high school: {parental_education_some_high_school_average_math_score}
+#           Associate's degree: {parental_education_associatesdegree_average_math_score}
+#           Bachelor's degree: {parental_education_bachelors_average_math_score}
+#           Master's degree: {parental_education_masters_average_math_score}
+#           """)
 
 parental_education_some_college_average_reading_score = find_average_score_by_specific_category_data_point(reading_score_and_parental_education, 'some college')
 parental_education_high_school_average_reading_score = find_average_score_by_specific_category_data_point(reading_score_and_parental_education, 'high school')
@@ -207,6 +232,11 @@ math_score_median = find_median(math_score_data_ints)
 reading_score_median = find_median(reading_score_data_ints)
 writing_score_median = find_median(writing_score_data_ints)
 
+# print(f"""======= Find Median =======
+#         Math: {math_score_median}
+#         Reading: {reading_score_median}
+#         Writing: {writing_score_median}""")
+
 
 '''Calculates standard deviation'''
 '''The formula used is:
@@ -239,6 +269,12 @@ def standard_deviation(lst, mean):
 math_score_std_deviation = standard_deviation(math_score_data_ints, average_math_score)
 reading_score_std_deviation = standard_deviation(reading_score_data_ints, average_reading_score)
 writing_score_std_deviation = standard_deviation(writing_score_data_ints, average_writing_score)
+
+# print(f"""======= Standard Deviation =======
+#         Math: {math_score_std_deviation}
+#         Reading: {reading_score_std_deviation}
+#         Writing: {writing_score_std_deviation}""")
+
 
 def muliply_lst_items(lst1, lst2):
     result = []
@@ -296,8 +332,8 @@ def find_slope_and_intercept(lst1, lst2, mean_x, mean_y):
     
 slope, intercept = find_slope_and_intercept(math_score_data_ints, reading_score_data_ints, average_math_score, average_reading_score)
 
-print(f"Slope: {round(slope, 3)}")
-print(f"Intercept: {round(intercept, 3)}")
+#print(f"Slope: {round(slope, 3)}")
+#print(f"Intercept: {round(intercept, 3)}")
 
 '''Linear regression'''
 def linear_regression(x, slope, intercept):
@@ -315,6 +351,7 @@ for x in math_score_data_ints:
 for score in predicted_reading_scores:
     print(round(score, 2))'''
 
+"""
 
 '''Make descriptives table using matplotlib'''
 list_of_descriptives = [[average_math_score,
@@ -524,7 +561,7 @@ plt.ylabel("Reading scores")
 plt.title("Linear Regression: Math vs Reading Scores")
 plt.show() 
 
-
+"""
 
 
 """Data set link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams/data"""
