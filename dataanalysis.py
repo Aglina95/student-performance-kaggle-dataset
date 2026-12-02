@@ -147,10 +147,10 @@ def find_average_score_by_specific_category_data_point(lst, category_data_point)
     score_by_category = []
     for i in lst:
         if i[0] == category_data_point:
-            data_point_label = i[0]
-            score_by_category.append([data_point_label, i[1]])
-            subject_score = get_column(score_by_category, 1)
-    mean = average_score(subject_score)
+            score_by_category.append(i[1])
+
+    mean = average_score(score_by_category)
+
     return mean
 
 
