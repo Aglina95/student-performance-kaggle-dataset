@@ -186,7 +186,6 @@ parental_education_masters_average_writing_score = find_average_score_by_specifi
 
 female_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_gender, 'female')
 male_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_gender, 'male')
-
 #female_math_score_average_values = [female_average_math_score , male_average_math_score]
 
 female_average_reading_score = find_average_score_by_specific_category_data_point(reading_score_and_gender, 'female')
@@ -216,9 +215,9 @@ def find_median(lst):
     if number_of_values % 2 != 0:
         #if n(number of values) is odd, then get the number in the middle(median)
         n_plus_one = number_of_values + 1
-        median_position = n_plus_one / 2 #find position
-        median_index = int(median_position) - 1 # Since indexing starts at 0, subtract 1 from the normal position
-        median = lst[median_index]
+        median_position = n_plus_one // 2 #find position
+        middle_value = median_position - 1 # Since indexing starts at 0, subtract 1 from the normal position
+        median = lst[middle_value]
     else:
         #if n(number of values) is even, then get the two middle values
         #and calculate their average to find the median
@@ -330,7 +329,7 @@ slope, intercept = find_slope_and_intercept(math_score_data_ints, reading_score_
 
 #print(f"Slope: {round(slope, 3)}\nIntercept: {round(intercept, 3)}")
 
-'''Linear regression'''
+'''Linear regression y = ax + b'''
 def linear_regression(x, slope, intercept):
     predicted_value = slope * x + intercept
     return predicted_value
