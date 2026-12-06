@@ -221,9 +221,9 @@ def find_median(lst):
     else:
         #if n(number of values) is even, then get the two middle values
         #and calculate their average to find the median
-        median_position = number_of_values / 2 #find position
-        first_middle_value = lst[int(median_position) - 1] 
-        second_middle_value = lst[int(median_position)]
+        median_position = number_of_values // 2 #find position
+        first_middle_value = lst[median_position - 1] 
+        second_middle_value = lst[median_position]
         median = (first_middle_value + second_middle_value) / 2
 
     return  median
