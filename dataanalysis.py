@@ -61,6 +61,45 @@ writing_score_data = get_column(students_performance_data_without_headers, 7)
 
 
 
+''' Converts to integer'''
+def convert_to_integer(lst):
+    integer_list = []
+    for item in lst:
+        integer_item = int(item)
+        integer_list.append(integer_item)
+    return integer_list
+
+'''Call int to convert string list items to integers.'''
+math_score_data_ints = convert_to_integer(math_score_data)
+reading_score_data_ints = convert_to_integer(reading_score_data)
+writing_score_data_ints = convert_to_integer(writing_score_data)
+#show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
+
+
+
+'''Pair lists to use data points for plotting or other calculations by specific categories'''
+def pair_data(lst_1, lst_2):
+    paired_data = []
+    for i in range(len(lst_1)):
+        paired_data.append([lst_1[i],lst_2[i]])
+    
+    return paired_data
+
+math_score_and_gender = pair_data(gender_data, math_score_data_ints)
+reading_score_and_gender = pair_data(gender_data, reading_score_data_ints)
+writing_score_and_gender = pair_data(gender_data, writing_score_data_ints)
+#show_some_rows("Math scores paired with gender:", math_score_and_gender)
+
+math_score_and_parental_education = pair_data(parental_level_of_education_data, math_score_data_ints)
+reading_score_and_parental_education = pair_data(parental_level_of_education_data, reading_score_data_ints)
+writing_score_and_parental_education = pair_data(parental_level_of_education_data, writing_score_data_ints)
+#show_some_rows("Math scores paired with parental_level_of_education:", math_score_and_parental_education)
+
+math_score_and_test_preparation = pair_data(test_preparation_course_data, math_score_data_ints)
+reading_score_and_test_preparation = pair_data(test_preparation_course_data, reading_score_data_ints)
+writing_score_and_test_preparation = pair_data(test_preparation_course_data, writing_score_data_ints)
+#show_some_rows("Math scores paired with test preparation:", math_score_and_test_preparation)
+
 '''Counts how many times a value appears'''
 def count_data_points(lst, category_data_point):
     total_responses = 0
@@ -88,20 +127,6 @@ male_percentage = calc_percentage(gender_data, total_male)
 #print(f'Female %: {female_percentage}\nMale %: {male_percentage}')
 
 
-''' Converts to integer'''
-def convert_to_integer(lst):
-    integer_list = []
-    for item in lst:
-        integer_item = int(item)
-        integer_list.append(integer_item)
-    return integer_list
-
-'''Call int to convert string list items to integers.'''
-math_score_data_ints = convert_to_integer(math_score_data)
-reading_score_data_ints = convert_to_integer(reading_score_data)
-writing_score_data_ints = convert_to_integer(writing_score_data)
-#show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
-
 '''Calculates average score'''
 def average_score(lst):
     total = 0
@@ -116,31 +141,6 @@ average_math_score = average_score(math_score_data_ints)
 average_reading_score = average_score(reading_score_data_ints)
 average_writing_score = average_score(writing_score_data_ints)
 #print(f'=== Mean ===\nMath: {average_math_score}\nReading: {average_reading_score}\nWriting: {average_writing_score}')
-
-
-'''Pair lists to use data points for plotting or other calculations by specific categories'''
-def pair_data(lst_1, lst_2):
-    paired_data = []
-    for i in range(len(lst_1)):
-        paired_data.append([lst_1[i],lst_2[i]])
-    
-    return paired_data
-
-math_score_and_gender = pair_data(gender_data, math_score_data_ints)
-reading_score_and_gender = pair_data(gender_data, reading_score_data_ints)
-writing_score_and_gender = pair_data(gender_data, writing_score_data_ints)
-#show_some_rows("Math scores paired with gender:", math_score_and_gender)
-
-math_score_and_parental_education = pair_data(parental_level_of_education_data, math_score_data_ints)
-reading_score_and_parental_education = pair_data(parental_level_of_education_data, reading_score_data_ints)
-writing_score_and_parental_education = pair_data(parental_level_of_education_data, writing_score_data_ints)
-#show_some_rows("Math scores paired with parental_level_of_education:", math_score_and_parental_education)
-
-math_score_and_test_preparation = pair_data(test_preparation_course_data, math_score_data_ints)
-reading_score_and_test_preparation = pair_data(test_preparation_course_data, reading_score_data_ints)
-writing_score_and_test_preparation = pair_data(test_preparation_course_data, writing_score_data_ints)
-#show_some_rows("Math scores paired with test preparation:", math_score_and_test_preparation)
-
 
 '''Finds average of specific data point by specific label/category in column'''
 def find_average_score_by_specific_category_data_point(lst, category_data_point):
@@ -162,7 +162,7 @@ parental_education_bachelors_average_math_score = find_average_score_by_specific
 parental_education_masters_average_math_score = find_average_score_by_specific_category_data_point(math_score_and_parental_education, "master's degree")
 
 # print(f"""Math score means by parental education: 
-#           Some collge: {parental_education_some_college_average_math_score}
+#           Some college: {parental_education_some_college_average_math_score}
 #           High school: {parental_education_high_school_average_math_score}
 #           Some high school: {parental_education_some_high_school_average_math_score}
 #           Associate's degree: {parental_education_associatesdegree_average_math_score}
