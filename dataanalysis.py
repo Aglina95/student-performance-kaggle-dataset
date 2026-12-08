@@ -288,18 +288,29 @@ def find_slope_and_intercept(lst1, lst2, mean_x, mean_y):
         denominator = Σ((x_i - x̄)²)
         
         a = numerator / denominator
-        b = ȳ - (a * x̄)"""
+        b = ȳ - (a * x̄)
+
+        Notation:
+        i   = student number (1 to N)
+        xᵢ  = math score of student i
+        yᵢ  = reading score of student i
+        x̄   = mean math score (x bar)
+        ȳ   = mean reading score (y bar)
+        Σ   = sum over all students
+        a   = slope
+        b   = intercept
+        """
     
     '''Find slope'''
     dist_x = []
     dist_y = []
 
     for score in lst1:
-        '''(\(x_i - \bar{x}\))'''
+        #(x_i - x̄)
         distance_x = score - mean_x
         dist_x.append(distance_x)
     for score in lst2:
-        '''(\(y_i - \bar{y}\))'''
+        #(y_i - ȳ)
         distance_y = score - mean_y
         dist_y.append(distance_y)
 
