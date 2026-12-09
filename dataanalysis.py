@@ -2,8 +2,6 @@ import csv
 import math
 import matplotlib.pyplot as plt
 import numpy as np
-#from scipy.stats import norm
-#from scipy import stats
 
 
 '''Open and read any csv file and return its rows as a list of lists'''
