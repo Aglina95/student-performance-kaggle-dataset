@@ -71,7 +71,7 @@ def convert_to_integer(lst):
 math_score_data_ints = convert_to_integer(math_score_data)
 reading_score_data_ints = convert_to_integer(reading_score_data)
 writing_score_data_ints = convert_to_integer(writing_score_data)
-# show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
+#show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
 
 
 
