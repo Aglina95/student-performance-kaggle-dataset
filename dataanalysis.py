@@ -13,7 +13,7 @@ def open_csv(csvfile):
     return csvData 
 
 students_performance_data = open_csv('StudentsPerformance.csv')
-# print(students_performance_data)
+#print(students_performance_data)
 
 
 def show_some_rows(title, data):
@@ -26,7 +26,7 @@ def show_some_rows(title, data):
 
     print(f"\nTotal rows: {len(data)}")
 
-# show_some_rows(f"Student performance data: {type(students_performance_data[0])}", students_performance_data)
+#show_some_rows(f"Student performance data: {type(students_performance_data[0])}", students_performance_data)
 
 '''Removes headers(first index in lst)'''
 def remove_headers(lst):
@@ -408,7 +408,7 @@ plt.bar(bar_positions1, values1, width=bar_width, label='Female', color='purple'
 #Create the second set of bars (Group 2) next to the first set
 plt.bar(bar_positions2, values2, width=bar_width, label='Male', color='skyblue')
 
-# Adding labels to the axes
+#Add labels to the axes
 plt.xlabel("Exam Subject")
 plt.ylabel("Average Score")
 plt.title("Average Exam Performance by Gender")
