@@ -53,7 +53,7 @@ parental_level_of_education_data = get_column(students_performance_data_without_
 test_preparation_course_data = get_column(students_performance_data_without_headers, 4)
 #show_some_rows(f'Test preparation: ', test_preparation_course_data)
 math_score_data = get_column(students_performance_data_without_headers, 5)
-# show_some_rows(f'Math score data(strings): {type(math_score_data[0])}', math_score_data)
+#show_some_rows(f'Math score data(strings): {type(math_score_data[0])}', math_score_data)
 reading_score_data = get_column(students_performance_data_without_headers, 6)
 writing_score_data = get_column(students_performance_data_without_headers, 7)
 
