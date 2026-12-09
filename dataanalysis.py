@@ -15,7 +15,7 @@ def open_csv(csvfile):
     return csvData 
 
 students_performance_data = open_csv('StudentsPerformance.csv')
-#print(students_performance_data)
+# print(students_performance_data)
 
 
 def show_some_rows(title, data):
@@ -28,7 +28,7 @@ def show_some_rows(title, data):
 
     print(f"\nTotal rows: {len(data)}")
 
-#show_some_rows(f"Student performance data: {type(students_performance_data[0])}", students_performance_data)
+# show_some_rows(f"Student performance data: {type(students_performance_data[0])}", students_performance_data)
 
 '''Removes headers(first index in lst)'''
 def remove_headers(lst):
@@ -55,7 +55,7 @@ parental_level_of_education_data = get_column(students_performance_data_without_
 test_preparation_course_data = get_column(students_performance_data_without_headers, 4)
 #show_some_rows(f'Test preparation: ', test_preparation_course_data)
 math_score_data = get_column(students_performance_data_without_headers, 5)
-#show_some_rows(f'Math score data(strings): {type(math_score_data[0])}', math_score_data)
+# show_some_rows(f'Math score data(strings): {type(math_score_data[0])}', math_score_data)
 reading_score_data = get_column(students_performance_data_without_headers, 6)
 writing_score_data = get_column(students_performance_data_without_headers, 7)
 
@@ -73,7 +73,7 @@ def convert_to_integer(lst):
 math_score_data_ints = convert_to_integer(math_score_data)
 reading_score_data_ints = convert_to_integer(reading_score_data)
 writing_score_data_ints = convert_to_integer(writing_score_data)
-#show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
+# show_some_rows(f"Math scores converted to integers: {type(math_score_data_ints[1])}", math_score_data)
 
 
 
@@ -349,6 +349,14 @@ def linear_regression(x, slope, intercept):
 predicted_reading_scores = []
 
 for x in math_score_data_ints:
+    '''Formula:
+        ŷᵢ = a * xᵢ + b
+
+    Notation:
+        ŷᵢ  = predicted reading score of student i (y hat)
+        xᵢ  = math score of student i
+        a   = slope
+        b   = intercept'''
     y = linear_regression(x, slope, intercept)
     predicted_reading_scores.append(y)
 
@@ -356,7 +364,7 @@ for x in math_score_data_ints:
 for score in predicted_reading_scores:
     print(round(score, 2))'''
 
-"""
+
 '''Make descriptives table using matplotlib'''
 list_of_descriptives = [[average_math_score,
                         average_reading_score,
@@ -467,10 +475,8 @@ bar_positions3 = bar_positions2 + bar_width
 #Create the bars
 plt.bar(bar_positions1, parental_education_math_score_average_values,
         width=bar_width, label='Math', color='#245C43')
-
 plt.bar(bar_positions2, parental_education_reading_score_average_values,
         width=bar_width, label='Reading', color='#70A88A')
-
 plt.bar(bar_positions3, parental_education_writing_score_average_values,
         width=bar_width, label='Writing', color='#B5D6BE')
 
@@ -554,6 +560,6 @@ plt.xlabel("Math scores")
 plt.ylabel("Reading scores")
 plt.title("Linear Regression: Math vs Reading Scores")
 plt.show() 
-"""
+
 
 """Data set link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams/data"""
