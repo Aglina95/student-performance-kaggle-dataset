@@ -363,201 +363,246 @@ for score in predicted_reading_scores:
     print(round(score, 2))'''
 
 
-'''Make descriptives table using matplotlib'''
-list_of_descriptives = [[average_math_score,
-                        average_reading_score,
-                        average_writing_score], 
-                        [math_score_median, 
-                        reading_score_median, 
-                        writing_score_median], 
-                        [math_score_std_deviation, 
-                        reading_score_std_deviation, 
-                        writing_score_std_deviation]]
 
-row_labels = ['Mean', 'Median', 'Standard Deviation']
-col_labels = ['Math', 'Reading', 'Writing']
+def show_descriptives():
 
-table = plt.table(cellText=list_of_descriptives, rowLabels=row_labels, colLabels=col_labels, loc='center')
-plt.axis('off')
-plt.show()
+    '''Make descriptives table using matplotlib'''
+    list_of_descriptives = [[average_math_score,
+                            average_reading_score,
+                            average_writing_score], 
+                            [math_score_median, 
+                            reading_score_median, 
+                            writing_score_median], 
+                            [math_score_std_deviation, 
+                            reading_score_std_deviation, 
+                            writing_score_std_deviation]]
+
+    row_labels = ['Mean', 'Median', 'Standard Deviation']
+    col_labels = ['Math', 'Reading', 'Writing']
+
+    table = plt.table(cellText=list_of_descriptives, rowLabels=row_labels, colLabels=col_labels, loc='center')
+    plt.axis('off')
+    plt.show()
+
 
 
 '''Create bar graph showing average scores by subject and gender'''
 
-#Define categories and their corresponding values for two groups
-categories = ['Math', 'Reading', 'Writing']
-values1 = [
-    female_average_math_score,
-    female_average_reading_score,
-    female_average_writing_score]
 
-values2 = [
-    male_average_math_score,
-    male_average_reading_score,
-    male_average_writing_score
-]
+def scores_by_gender():
+    #Define categories and their corresponding values for two groups
+    categories = ['Math', 'Reading', 'Writing']
+    values1 = [
+        female_average_math_score,
+        female_average_reading_score,
+        female_average_writing_score]
 
-#Set the width of the bars 
-bar_width = 0.23
-#Calculating bar positions for both groups
-bar_positions1 = np.arange(len(categories))
-bar_positions2 = bar_positions1 + bar_width
+    values2 = [
+        male_average_math_score,
+        male_average_reading_score,
+        male_average_writing_score
+    ]
 
-#Create the first set of bars (Group 1)
-plt.bar(bar_positions1, values1, width=bar_width, label='Female', color='purple')
-#Create the second set of bars (Group 2) next to the first set
-plt.bar(bar_positions2, values2, width=bar_width, label='Male', color='skyblue')
+    #Set the width of the bars 
+    bar_width = 0.23
+    #Calculating bar positions for both groups
+    bar_positions1 = np.arange(len(categories))
+    bar_positions2 = bar_positions1 + bar_width
 
-#Add labels to the axes
-plt.xlabel("Exam Subject")
-plt.ylabel("Average Score")
-plt.title("Average Exam Performance by Gender")
-plt.xticks(bar_positions1 + bar_width / 2, categories)
-#Add a title to the graph
-plt.title('Average Exam Scores by Gender and Subject')
+    #Create the first set of bars (Group 1)
+    plt.bar(bar_positions1, values1, width=bar_width, label='Female', color='purple')
+    #Create the second set of bars (Group 2) next to the first set
+    plt.bar(bar_positions2, values2, width=bar_width, label='Male', color='skyblue')
 
-#Display a legend to identify the groups
-plt.legend()
+    #Add labels to the axes
+    plt.xlabel("Exam Subject")
+    plt.ylabel("Average Score")
+    plt.title("Average Exam Performance by Gender")
+    plt.xticks(bar_positions1 + bar_width / 2, categories)
+    #Add a title to the graph
+    plt.title('Average Exam Scores by Gender and Subject')
+    #Display a legend to identify the groups
+    plt.legend()
 
-#Show the plot
-plt.show()
-
-#Define categories
-education_categories = [
-    "Some college",
-    "High school",
-    "Some high school",
-    "Associate's degree",
-    "Bachelor's degree",
-    "Master's degree"
-]
-
-#Average math scores
-parental_education_math_score_average_values = [
-    parental_education_some_college_average_math_score,
-    parental_education_high_school_average_math_score,
-    parental_education_some_high_school_average_math_score,
-    parental_education_associatesdegree_average_math_score,
-    parental_education_bachelors_average_math_score,
-    parental_education_masters_average_math_score
-]
-
-#Average reading scores
-parental_education_reading_score_average_values = [
-    parental_education_some_college_average_reading_score,
-    parental_education_high_school_average_reading_score,
-    parental_education_some_high_school_average_reading_score,
-    parental_education_associatesdegree_average_reading_score,
-    parental_education_bachelors_average_reading_score,
-    parental_education_masters_average_reading_score
-]
-
-#Average writing scores
-parental_education_writing_score_average_values = [
-    parental_education_some_college_average_writing_score,
-    parental_education_high_school_average_writing_score,
-    parental_education_some_high_school_average_writing_score,
-    parental_education_associatesdegree_average_writing_score,
-    parental_education_bachelors_average_writing_score,
-    parental_education_masters_average_writing_score
-]
-
-#Set the width of the bars
-bar_width = 0.23
-
-#Calculate bar positions
-bar_positions1 = np.arange(len(education_categories))
-bar_positions2 = bar_positions1 + bar_width
-bar_positions3 = bar_positions2 + bar_width
-
-#Create the bars
-plt.bar(bar_positions1, parental_education_math_score_average_values,
-        width=bar_width, label='Math', color='#245C43')
-plt.bar(bar_positions2, parental_education_reading_score_average_values,
-        width=bar_width, label='Reading', color='#70A88A')
-plt.bar(bar_positions3, parental_education_writing_score_average_values,
-        width=bar_width, label='Writing', color='#B5D6BE')
-
-#Add labels to the axes
-plt.xlabel("Parental Education Level")
-plt.ylabel("Average Score")
-
-#Add the chart title
-plt.title("Average Exam Performance by Parental Education Level")
-
-#Position the category labels
-plt.xticks(bar_positions1 + bar_width, education_categories,
-           rotation=20, ha='right')
-
-#Display the legend
-plt.legend()
-
-#Adjust the layout
-plt.tight_layout()
-
-#Show the plot
-plt.show()
+    #Show the plot
+    plt.show()
 
 
-test_preparation_categories = ["completed" , "none"]
+def plot_by_parental_education():
+    #Define categories
+    education_categories = [
+        "Some college",
+        "High school",
+        "Some high school",
+        "Associate's degree",
+        "Bachelor's degree",
+        "Master's degree"
+    ]
 
-#Average math scores
-test_preparation_average_math_score = [
-    test_preparation_math_score_completed,
-    test_preparation_math_score_none,
-]
+    #Average math scores
+    parental_education_math_score_average_values = [
+        parental_education_some_college_average_math_score,
+        parental_education_high_school_average_math_score,
+        parental_education_some_high_school_average_math_score,
+        parental_education_associatesdegree_average_math_score,
+        parental_education_bachelors_average_math_score,
+        parental_education_masters_average_math_score
+    ]
 
-test_preparation_average_reading_score = [
-    test_preparation_reading_score_completed,
-    test_preparation_reading_score_none
-]
+    #Average reading scores
+    parental_education_reading_score_average_values = [
+        parental_education_some_college_average_reading_score,
+        parental_education_high_school_average_reading_score,
+        parental_education_some_high_school_average_reading_score,
+        parental_education_associatesdegree_average_reading_score,
+        parental_education_bachelors_average_reading_score,
+        parental_education_masters_average_reading_score
+    ]
 
-test_preparation_average_writing_score = [
-    test_preparation_writing_score_completed,
-    test_preparation_writing_score_none
-]
+    #Average writing scores
+    parental_education_writing_score_average_values = [
+        parental_education_some_college_average_writing_score,
+        parental_education_high_school_average_writing_score,
+        parental_education_some_high_school_average_writing_score,
+        parental_education_associatesdegree_average_writing_score,
+        parental_education_bachelors_average_writing_score,
+        parental_education_masters_average_writing_score
+    ]
+
+    #Set the width of the bars
+    bar_width = 0.23
+
+    #Calculate bar positions
+    bar_positions1 = np.arange(len(education_categories))
+    bar_positions2 = bar_positions1 + bar_width
+    bar_positions3 = bar_positions2 + bar_width
+
+    #Create the bars
+    plt.bar(bar_positions1, parental_education_math_score_average_values,
+            width=bar_width, label='Math', color='#245C43')
+    plt.bar(bar_positions2, parental_education_reading_score_average_values,
+            width=bar_width, label='Reading', color='#70A88A')
+    plt.bar(bar_positions3, parental_education_writing_score_average_values,
+            width=bar_width, label='Writing', color='#B5D6BE')
+
+    #Add labels to the axes
+    plt.xlabel("Parental Education Level")
+    plt.ylabel("Average Score")
+
+    #Add the chart title
+    plt.title("Average Exam Performance by Parental Education Level")
+
+    #Position the category labels
+    plt.xticks(bar_positions1 + bar_width, education_categories,
+            rotation=20, ha='right')
+
+    #Display the legend
+    plt.legend()
+
+    #Adjust the layout
+    plt.tight_layout()
+
+    #Show the plot
+    plt.show()
 
 
-#Set the width of the bars
-bar_width = 0.15
+def plot_by_test_preparation():
+    test_preparation_categories = ["completed" , "none"]
 
-#Calculate bar positions
-bar_positions1 = np.arange(len(test_preparation_categories))
-bar_positions2 = bar_positions1 + bar_width
-bar_positions3 = bar_positions2 + bar_width
+    #Average math scores
+    test_preparation_average_math_score = [
+        test_preparation_math_score_completed,
+        test_preparation_math_score_none,
+    ]
 
-#Create the bars
-plt.bar(bar_positions1, test_preparation_average_math_score,
-        width=bar_width, label='Math', color='#9966CC')
-plt.bar(bar_positions2, test_preparation_average_reading_score,
-        width=bar_width, label='Reading', color='#8F00FF')
-plt.bar(bar_positions3, test_preparation_average_writing_score,
-        width=bar_width, label='Writing', color='#4B0082')
+    test_preparation_average_reading_score = [
+        test_preparation_reading_score_completed,
+        test_preparation_reading_score_none
+    ]
 
-#Add labels to the axes
-plt.xlabel("Test Preparation")
-plt.ylabel("Average Score")
-#Add the chart title
-plt.title("Average Exam Performance by Test Preparation")
-#Position the category labels
-plt.xticks(bar_positions1 + bar_width, test_preparation_categories,
-           rotation=20, ha='right')
-
-#Display the legend
-plt.legend()
-#Adjust the layout
-plt.tight_layout()
-#Show the plot
-plt.show()
+    test_preparation_average_writing_score = [
+        test_preparation_writing_score_completed,
+        test_preparation_writing_score_none
+    ]
 
 
-'''Create scatter plot'''
-plt.scatter(math_score_data_ints, reading_score_data_ints)
-plt.plot(math_score_data_ints, predicted_reading_scores)
-plt.xlabel("Math scores")
-plt.ylabel("Reading scores")
-plt.title("Linear Regression: Math vs Reading Scores")
-plt.show() 
+    #Set the width of the bars
+    bar_width = 0.15
+
+    #Calculate bar positions
+    bar_positions1 = np.arange(len(test_preparation_categories))
+    bar_positions2 = bar_positions1 + bar_width
+    bar_positions3 = bar_positions2 + bar_width
+
+    #Create the bars
+    plt.bar(bar_positions1, test_preparation_average_math_score,
+            width=bar_width, label='Math', color='#9966CC')
+    plt.bar(bar_positions2, test_preparation_average_reading_score,
+            width=bar_width, label='Reading', color='#8F00FF')
+    plt.bar(bar_positions3, test_preparation_average_writing_score,
+            width=bar_width, label='Writing', color='#4B0082')
+
+    #Add labels to the axes
+    plt.xlabel("Test Preparation")
+    plt.ylabel("Average Score")
+    #Add the chart title
+    plt.title("Average Exam Performance by Test Preparation")
+    #Position the category labels
+    plt.xticks(bar_positions1 + bar_width, test_preparation_categories,
+            rotation=20, ha='right')
+
+    #Display the legend
+    plt.legend()
+    #Adjust the layout
+    plt.tight_layout()
+    #Show the plot
+    plt.show()
+
+
+def scatter_plot():
+    '''Create scatter plot'''
+    plt.scatter(math_score_data_ints, reading_score_data_ints)
+    plt.plot(math_score_data_ints, predicted_reading_scores)
+    plt.xlabel("Math scores")
+    plt.ylabel("Reading scores")
+    plt.title("Linear Regression: Math vs Reading Scores")
+    plt.show() 
+
+
+
+def plots_menu():
+    while True:
+        print("\nVisualizations Menu:")
+        print("Press 1 for Descriptives Table")
+        print("Press 2 for Bar Chart of Scores by Gender")
+        print("Press 3 for Bar Chart of Scores by Parental Level of Education")
+        print("Press 4 for Bar Chart of Scores by Test Preparation")
+        print("Press 5 for Scatter Plot of Linear Regression")
+        print("Press 6 to Exit")
+
+        show_plot = int(input(f"Choose visualization: "))
+
+        if show_plot == 1:
+            show_descriptives()
+        elif show_plot == 2:
+            scores_by_gender()
+        elif show_plot == 3:
+            plot_by_parental_education()
+        elif show_plot == 4:
+            plot_by_test_preparation()
+        elif show_plot == 5:
+            scatter_plot()
+        elif show_plot == 6:
+            print("Exiting this loop! Goodbye :D")
+            break
+        else:
+            print("This option does not exist!")
+
+plots_menu()
+
+
+
+
 
 
 """Data set link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams/data"""
