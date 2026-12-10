@@ -561,6 +561,7 @@ def plot_by_test_preparation():
 
 def scatter_plot():
     '''Create scatter plot'''
+    plt.scatter(math_score_data_ints, predicted_reading_scores)
     plt.scatter(math_score_data_ints, reading_score_data_ints)
     plt.plot(math_score_data_ints, predicted_reading_scores)
     plt.xlabel("Math scores")
